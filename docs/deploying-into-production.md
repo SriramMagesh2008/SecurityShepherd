@@ -87,6 +87,10 @@ Let's Encrypt certificates last 90 days. Each time Certbot renews it, build the 
 
 Instead, you can run Security Shepherd behind a reverse proxy that terminates TLS.
 
+### Post-quantum TLS with a reverse proxy
+
+When TLS is terminated by a reverse proxy, post-quantum key exchange is negotiated between the client and the proxy, not by Tomcat. If you require the `X25519MLKEM768` key exchange group, verify that your reverse proxy's TLS implementation supports it and is configured to negotiate it.
+
 ## Admin accounts
 
 - The default `admin` password is public, and you're asked to change it at the first login. Do that before the server is reachable by anyone else.
@@ -103,7 +107,9 @@ Security Shepherd is deliberately vulnerable. Run it on a network that's only fo
 
 ## Keep it up to date
 
-- Rebuild the Tomcat image regularly, without the cache, so it gets the latest Ubuntu security updates. See [Building an up-to-date image](upgrading.md#building-an-up-to-date-image).
+Patch Security Shepherd and the software it runs on regularly, as your organisation does for its other servers. If you don't have a patching process, NIST's [Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final) explains how to set one up. Each product lists its vulnerabilities on its own security page: [Java](https://openjdk.org/groups/vulnerability/advisories/), [Tomcat](https://tomcat.apache.org/security.html), [Ubuntu](https://ubuntu.com/security/notices), [MariaDB](https://mariadb.com/docs/server/security/cve) and [MongoDB](https://www.mongodb.com/resources/products/alerts).
+
+- Rebuild the Tomcat image regularly, without the cache, so it gets the latest updates. See [Building an up-to-date image](upgrading.md#building-an-up-to-date-image).
 - [Vulnerability management](vulnerability-management.md) explains how vulnerabilities are handled, and how to scan an image.
 - If you use the published images, [Verifying the images](verifying-images.md) shows how to check one before you run it.
 
